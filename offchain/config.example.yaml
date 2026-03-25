@@ -1,0 +1,74 @@
+# Aave on Aptos 清算監視ボット 設定例
+# 環境変数でオーバーライド可能（プレフィックス: BOT__、セパレータ: __）
+# 例: BOT__RPC__FULLNODE_URL=https://...
+#     BOT__SIGNER__PRIVATE_KEY_HEX=0x...  ← 秘密鍵は必ず環境変数で注入
+
+rpc:
+  fullnode_url: "https://fullnode.mainnet.aptoslabs.com/v1"
+  timeout_secs: 10
+  max_concurrent_requests: 10
+
+indexer:
+  graphql_url: "https://indexer.mainnet.aptoslabs.com/v1/graphql"
+  # api_key: "your-api-key-here"
+  timeout_secs: 15
+
+polling:
+  poll_interval_secs: 30
+  revalidation_interval_secs: 5
+  stale_data_threshold_secs: 60
+
+thresholds:
+  # HF がこの値以下になったら監視開始
+  hf_watch: "1.10"
+  # HF がこの値以下になったら清算実行候補
+  hf_execute: "1.00"
+  # 最低期待利益（USD）
+  min_expected_profit_usd: "10.00"
+
+retry:
+  max_retries: 3
+  initial_backoff_secs: 2
+  max_backoff_secs: 30
+
+cooldown:
+  per_user_cooldown_secs: 60
+  failure_cooldown_secs: 120
+
+assets:
+  # ホワイトリスト（空 = 全許可）
+  whitelist: []
+  blacklist: []
+
+execution:
+  max_concurrent_executions: 3
+  # false にすると Aptos TX を実際に送信する（秘密鍵設定が必須）
+  dry_run: true
+  simulation_mode: false
+  flash_loan_fee_bps: 9        # 0.09%
+  gas_buffer_multiplier: "1.20"
+  slippage_buffer_bps: 50      # 0.5%
+
+observability:
+  log_level: "info"
+  json_logs: false
+  # metrics_port: 9090
+
+onchain:
+  # aptos move deploy 後に実際のアドレスに差し替えること
+  module_address: "0x_TODO_REPLACE_WITH_DEPLOYED_ADDRESS"
+  entry_function: "executor::execute_liquidation"
+  # Aave プールアドレス（AaveViewAdapter の View 関数呼び出し先）
+  aave_pool_address: "0x_TODO_AAVE_POOL_ADDRESS"
+  # Aave オラクルアドレス
+  oracle_address: "0x_TODO_ORACLE_ADDRESS"
+  max_gas_amount: 100000
+  # gas_unit_price: null  # null = チェーンから都度取得
+  tx_expiry_secs: 60
+
+signer:
+  # operator アカウントアドレス
+  account_address: "0x_TODO_OPERATOR_ADDRESS"
+  # 秘密鍵は YAML に書かず、環境変数で注入すること:
+  #   export BOT__SIGNER__PRIVATE_KEY_HEX=0x<64文字のHex>
+  private_key_hex: ""

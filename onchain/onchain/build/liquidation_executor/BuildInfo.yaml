@@ -1,0 +1,78 @@
+---
+compiled_package_info:
+  package_name: liquidation_executor
+  address_alias_instantiation:
+    Extensions: "0000000000000000000000000000000000000000000000000000000000000001"
+    aave_acl: 000000000000000000000000000000000000000000000000000000000000aa02
+    aave_config: 000000000000000000000000000000000000000000000000000000000000aa03
+    aave_math: 000000000000000000000000000000000000000000000000000000000000aa04
+    aave_mock_underlyings: 000000000000000000000000000000000000000000000000000000000000aa09
+    aave_oracle: 000000000000000000000000000000000000000000000000000000000000aa05
+    aave_oracle_racc_address: 000000000000000000000000000000000000000000000000000000000000aa07
+    aave_pool: 000000000000000000000000000000000000000000000000000000000000aa01
+    aptos_framework: "0000000000000000000000000000000000000000000000000000000000000001"
+    aptos_fungible_asset: 000000000000000000000000000000000000000000000000000000000000000a
+    aptos_std: "0000000000000000000000000000000000000000000000000000000000000001"
+    aptos_token: "0000000000000000000000000000000000000000000000000000000000000003"
+    core_resources: 000000000000000000000000000000000000000000000000000000000a550c18
+    data_feeds: 000000000000000000000000000000000000000000000000000000000000aa06
+    liquidation_executor: 000000000000000000000000000000000000000000000000000000000000cafe
+    platform: 000000000000000000000000000000000000000000000000000000000000aa08
+    std: "0000000000000000000000000000000000000000000000000000000000000001"
+    vm: "0000000000000000000000000000000000000000000000000000000000000000"
+    vm_reserved: "0000000000000000000000000000000000000000000000000000000000000000"
+  source_digest: E5FCD654C48EA8209D9C671BE2850543CDB5796D2BA64EEA6A8DBF1C1C9B1C6D
+  build_flags:
+    dev_mode: true
+    test_mode: true
+    override_std: ~
+    generate_docs: false
+    generate_abis: false
+    generate_move_model: true
+    full_model_generation: true
+    install_dir: ~
+    force_recompilation: false
+    additional_named_addresses: {}
+    fetch_deps_only: false
+    skip_fetch_latest_git_deps: false
+    compiler_config:
+      bytecode_version: 9
+      known_attributes:
+        - bytecode_instruction
+        - deprecated
+        - event
+        - expected_failure
+        - "fmt::skip"
+        - legacy_entry_fun
+        - "lint::allow_unsafe_randomness"
+        - "lint::skip"
+        - module_lock
+        - "mutation::skip"
+        - native_interface
+        - persistent
+        - randomness
+        - resource_group
+        - resource_group_member
+        - test
+        - test_only
+        - verify_only
+        - view
+      skip_attribute_checks: false
+      compiler_version: V2_0
+      language_version: "2.3"
+      experiments:
+        - optimize=on
+      print_errors: true
+dependencies:
+  - AaveAcl
+  - AaveConfig
+  - AaveMath
+  - AaveMockUnderlyings
+  - AaveOracle
+  - AavePool
+  - AptosFramework
+  - AptosStdlib
+  - ChainlinkDataFeeds
+  - ChainlinkPlatform
+  - MoveStdlib
+bytecode_deps: []

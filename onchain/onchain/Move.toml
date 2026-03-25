@@ -1,0 +1,51 @@
+[package]
+name = "liquidation_executor"
+version = "0.1.0"
+authors = []
+
+[addresses]
+# Deploy-time: set to the actual deployer address.
+liquidation_executor = "_"
+
+# ── Aave on Aptos named addresses ────────────────────────────────────────────
+# すべて "_" = aptos move compile / deploy 時に --named-addresses で指定すること。
+#
+# TODO(要確認・本番前必須): 以下のアドレスを Aave 公式ドキュメントまたは
+#   Aptos Explorer (mainnet/testnet) で確認し、deploy script で設定すること。
+#   参考: https://github.com/aave/aptos-aave-v3/blob/main/Deployment.md
+aave_pool              = "_"
+aave_acl               = "_"
+aave_config            = "_"
+aave_math              = "_"
+aave_oracle            = "_"
+# Chainlink 依存 (aave-oracle が内部で使用)
+data_feeds             = "_"
+aave_oracle_racc_address = "_"
+platform               = "_"
+
+[dependencies]
+# rev = "mainnet" を使用: Aave パッケージの AptosFramework 依存と合わせるため。
+AptosFramework = { git = "https://github.com/aptos-labs/aptos-core.git", subdir = "aptos-move/framework/aptos-framework/", rev = "mainnet" }
+AptosStdlib    = { git = "https://github.com/aptos-labs/aptos-core.git", subdir = "aptos-move/framework/aptos-stdlib/",    rev = "mainnet" }
+MoveStdlib     = { git = "https://github.com/aptos-labs/aptos-core.git", subdir = "aptos-move/framework/move-stdlib/",     rev = "mainnet" }
+
+# Aave on Aptos — aave-core がトップレベルパッケージ。
+# aave-acl / aave-config / aave-math / aave-oracle は aave-core 内の local 依存として解決される。
+# (aave-core/Move.toml に { local = "./aave-acl" } 等が定義済み)
+#
+# TODO(要確認): rev = "main" は開発用。本番前に安定 commit hash / tag に固定すること。
+AavePool = { git = "https://github.com/aave/aptos-aave-v3.git", subdir = "aave-core", rev = "main" }
+
+[dev-addresses]
+liquidation_executor   = "0xCAFE"
+# Aave dev placeholders — コンパイル通過用ダミーアドレス。
+# 実際の Aave 清算テストはテストネット (実アドレス指定) で行うこと。
+aave_pool              = "0xAA01"
+aave_mock_underlyings  = "0xAA09"
+aave_acl               = "0xAA02"
+aave_config            = "0xAA03"
+aave_math              = "0xAA04"
+aave_oracle            = "0xAA05"
+data_feeds             = "0xAA06"
+aave_oracle_racc_address = "0xAA07"
+platform               = "0xAA08"
